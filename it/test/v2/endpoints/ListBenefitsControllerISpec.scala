@@ -88,6 +88,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe mtdJson(taxYear)
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made for a TYS year" in new TysIfsTest {
@@ -102,6 +103,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe mtdJson(taxYear)
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
 
       }
     }
@@ -120,6 +122,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe hmrcOnlyResponseBody
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -137,6 +140,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe duplicateIdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -154,6 +158,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe singleRetrieveWithAmountsBenefitId
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -171,6 +176,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe responseBodyWithNoAmountsBenefitId
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -188,6 +194,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe responseBodyWithoutDateIgnored
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -214,6 +221,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -241,6 +249,7 @@ class ListBenefitsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request(None).get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

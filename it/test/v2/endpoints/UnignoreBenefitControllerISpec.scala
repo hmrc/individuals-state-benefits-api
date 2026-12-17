@@ -38,6 +38,7 @@ class UnignoreBenefitControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().post(JsObject.empty))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -58,6 +59,7 @@ class UnignoreBenefitControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().post(JsObject.empty))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -83,6 +85,7 @@ class UnignoreBenefitControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().post(JsObject.empty))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

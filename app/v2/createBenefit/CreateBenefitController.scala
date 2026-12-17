@@ -34,7 +34,7 @@ class CreateBenefitController @Inject() (val authService: EnrolmentsAuthService,
                                          service: CreateBenefitService,
                                          auditService: AuditService,
                                          cc: ControllerComponents,
-                                         idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
+                                         val idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
 
   val endpointName = "create-benefit"

@@ -75,6 +75,7 @@ class AmendBenefitControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(requestJson))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -116,6 +117,7 @@ class AmendBenefitControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(json))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe responseJson
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -183,6 +185,7 @@ class AmendBenefitControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -217,6 +220,7 @@ class AmendBenefitControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

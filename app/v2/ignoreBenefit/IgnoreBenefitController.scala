@@ -33,7 +33,7 @@ class IgnoreBenefitController @Inject() (val authService: EnrolmentsAuthService,
                                          service: IgnoreBenefitService,
                                          auditService: AuditService,
                                          cc: ControllerComponents,
-                                         idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
+                                         val idGenerator: IdGenerator)(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
 
   val endpointName = "ignore-benefit"
